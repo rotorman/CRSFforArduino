@@ -465,6 +465,13 @@ namespace serialReceiverLayer
         CRSF_DEBUG_SERIAL_PORT.println("No");
 #endif
 
+        CRSF_DEBUG_SERIAL_PORT.print("     - Force telemetry enabled: ");
+#if CRSF_TELEMETRY_FORCE_ENABLED > 0
+        CRSF_DEBUG_SERIAL_PORT.println("Yes");
+#else
+        CRSF_DEBUG_SERIAL_PORT.println("No");
+#endif
+
         CRSF_DEBUG_SERIAL_PORT.print("     - GPS telemetry enabled: ");
 #if CRSF_TELEMETRY_GPS_ENABLED > 0
         CRSF_DEBUG_SERIAL_PORT.println("Yes");
@@ -805,6 +812,13 @@ void SerialReceiver::checkLinkDown()
     [[deprecated]] void SerialReceiver::telemetryWriteCustomFlightMode(const char *flightModeStr, bool armed)
     {
         telemetry->setFlightModeData(flightModeStr, armed);
+    }
+#endif
+
+#if CRSF_TELEMETRY_FORCE_ENABLED > 0
+    void SerialReceiver::telemetryWriteForce(int16_t force)
+    {
+        telemetry->setForceData(force);
     }
 #endif
 

@@ -72,6 +72,7 @@ namespace crsfProtocol
         CRSF_FRAME_BATTERY_SENSOR_PAYLOAD_SIZE = 8,
         CRSF_FRAME_DEVICE_INFO_PAYLOAD_SIZE = 48,
         CRSF_FRAME_FLIGHT_MODE_PAYLOAD_SIZE = 16,
+        CRSF_FRAME_FORCE_PAYLOAD_SIZE = 2,
         CRSF_FRAME_HEARTBEAT_PAYLOAD_SIZE = 2,
         CRSF_FRAME_LINK_STATISTICS_PAYLOAD_SIZE = 10,
         CRSF_FRAME_LINK_STATISTICS_TX_PAYLOAD_SIZE = 6,
@@ -104,6 +105,7 @@ namespace crsfProtocol
         CRSF_FRAMETYPE_LINK_STATISTICS_TX = 0x1D,
         CRSF_FRAMETYPE_ATTITUDE = 0x1E,
         CRSF_FRAMETYPE_FLIGHT_MODE = 0x21,
+        CRSF_FRAMETYPE_FORCE = 0x24,
 
         CRSF_FRAMETYPE_DEVICE_PING = 0x28,
         CRSF_FRAMETYPE_DEVICE_INFO = 0x29,
@@ -147,6 +149,7 @@ namespace crsfProtocol
         CRSF_TELEMETRY_FRAME_BARO_ALTITUDE_INDEX,
         CRSF_TELEMETRY_FRAME_BATTERY_SENSOR_INDEX,
         CRSF_TELEMETRY_FRAME_FLIGHT_MODE_INDEX,
+        CRSF_TELEMETRY_FRAME_FORCE_INDEX,
         CRSF_TELEMETRY_FRAME_GPS_INDEX,
         // CRSF_TELEMETRY_FRAME_HEARTBEAT_INDEX,
         // CRSF_TELEMETRY_FRAME_VARIO_INDEX,
@@ -223,6 +226,12 @@ namespace crsfProtocol
         int16_t vario;     // Variometer in centimeters per second.
     } baroAltitudeData_t;
 
+    // Force Data to pass to the telemetry frame.
+    typedef struct forceData_s
+    {
+        int16_t forceValue;     // Force in raw units.
+    } forceData_t;
+
     // Battery Sensor Data to pass to the telemetry frame.
     typedef struct batterySensorData_s
     {
@@ -256,6 +265,7 @@ namespace crsfProtocol
         baroAltitudeData_t baroAltitude;
         batterySensorData_t battery;
         flightModeData_t flightMode;
+        forceData_t force;
         gpsData_t gps;
     } telemetryData_t;
 

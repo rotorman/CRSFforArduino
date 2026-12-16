@@ -72,6 +72,10 @@ namespace serialReceiverLayer
         _telemetryFrameSchedule[index++] = (1 << CRSF_TELEMETRY_FRAME_FLIGHT_MODE_INDEX);
 #endif
 
+#if CRSF_TELEMETRY_ENABLED > 0 && CRSF_TELEMETRY_FORCE_ENABLED > 0
+        _telemetryFrameSchedule[index++] = (1 << CRSF_TELEMETRY_FRAME_FORCE_INDEX);
+#endif
+
 #if CRSF_TELEMETRY_ENABLED > 0 && CRSF_TELEMETRY_GPS_ENABLED > 0
         _telemetryFrameSchedule[index++] = (1 << CRSF_TELEMETRY_FRAME_GPS_INDEX);
 #endif
@@ -127,6 +131,16 @@ namespace serialReceiverLayer
         {
             _initialiseFrame();
             _appendFlightModeData();
+            _finaliseFrame();
+            sendFrame = true;
+        }
+#endif
+
+#if CRSF_TELEMETRY_FORCE_ENABLED > 0
+        if (currentSchedule & (1 << CRSF_TELEMETRY_FRAME_FORCE_INDEX))
+        {
+            _initialiseFrame();
+            _appendForceData();
             _finaliseFrame();
             sendFrame = true;
         }
@@ -203,6 +217,15 @@ namespace serialReceiverLayer
 #else
         (void)flightMode;
         (void)armed;
+#endif
+    }
+
+    void Telemetry::setForceData(int16_t force)
+    {
+#if CRSF_TELEMETRY_ENABLED > 0 && CRSF_TELEMETRY_FORCE_ENABLED > 0
+        _telemetryData.force.forceValue = force;
+#else
+        (void)force;
 #endif
     }
 
@@ -299,6 +322,14 @@ namespace serialReceiverLayer
         SerialBuffer::writeU8('\0');
     }
 #endif
+
+    void Telemetry::_appendForceData()
+    {
+        SerialBuffer::writeU8(CRSF_FRAME_FORCE_PAYLOAD_SIZE + CRSF_FRAME_LENGTH_TYPE_CRC);
+        SerialBuffer::writeU8(CRSF_FRAMETYPE_FORCE);
+
+        SerialBuffer::writeU16BE(_telemetryData.force.forceValue);
+    }
 
     void Telemetry::_appendGPSData()
     {

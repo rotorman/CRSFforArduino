@@ -47,6 +47,7 @@ namespace serialReceiverLayer
         void setBaroAltitudeData(uint16_t altitude, int16_t vario);
         void setBatteryData(float voltage, float current, uint32_t capacity, uint8_t percent);
         void setFlightModeData(const char *flightMode, bool armed = false);
+        void setForceData(int16_t force);
         void setGPSData(float latitude, float longitude, float altitude, float speed, float course, uint8_t satellites);
 
         void sendTelemetryData(HardwareSerial *db);
@@ -65,6 +66,7 @@ namespace serialReceiverLayer
   #if CRSF_TELEMETRY_ENABLED > 0 && CRSF_TELEMETRY_FLIGHTMODE_ENABLED > 0
         void _appendFlightModeData();
   #endif
+        void _appendForceData();
         void _appendGPSData();
         void _finaliseFrame();
     };

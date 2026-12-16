@@ -369,6 +369,21 @@ namespace sketchLayer
         (void)flightMode;
 #endif
     }
+	
+    /**
+     * @brief Sends a CRSF Telemetry Frame with the current force data.
+     * 
+     * @param force in raw units
+     */
+    void CRSFforArduino::telemetryWriteForce(int16_t force)
+    {
+#if CRSF_TELEMETRY_ENABLED > 0 && CRSF_TELEMETRY_FORCE_ENABLED > 0
+        this->SerialReceiver::telemetryWriteForce(force);
+#else
+        // Prevent compiler warnings
+        (void)force;
+#endif
+    }
 
     /**
      * @brief Sends a CRSF Telemetry Frame with the current GPS data.

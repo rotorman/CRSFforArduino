@@ -96,26 +96,44 @@ and assign them to a switch on your controller. */
 #define CRSF_CUSTOM_FLIGHT_MODES_ENABLED 0
 
 /* Telemetry Options
-- TELEMETRY_ENABLED: Enables or disables the Telemetry API.
-- TELEMETRY_ATTITUDE_ENABLED: Enables or disables attitude telemetry output.
-- TELEMETRY_BAROALTITUDE_ENABLED: Enables or disables barometric altitude telemetry output.
-- TELEMETRY_BATTERY_ENABLED: Enables or disables battery telemetry output.
-- TELEMETRY_FLIGHTMODE_ENABLED: Enables or disables flight mode telemetry output.
-- TELEMETRY_GPS_ENABLED: Enables or disables GPS telemetry output.
-- TELEMETRY_SIMULATE_ARBITRARY_VALUES: When enabled, arbitrary values are sent for telemetry. */
+- CRSF_TELEMETRY_ENABLED: Enables or disables the Telemetry API.
+- CRSF_TELEMETRY_ATTITUDE_ENABLED: Enables or disables attitude telemetry output.
+- CRSF_TELEMETRY_BAROALTITUDE_ENABLED: Enables or disables barometric altitude telemetry output.
+- CRSF_TELEMETRY_BATTERY_ENABLED: Enables or disables battery telemetry output.
+- CRSF_TELEMETRY_FLIGHTMODE_ENABLED: Enables or disables flight mode telemetry output.
+- CRSF_TELEMETRY_FORCE_ENABLED: Enables or disables force telemetry output.
+- CRSF_TELEMETRY_GPS_ENABLED: Enables or disables GPS telemetry output. */
+#ifndef CRSF_TELEMETRY_ENABLED
 #define CRSF_TELEMETRY_ENABLED 1
+#endif
 
+#ifndef CRSF_TELEMETRY_ATTITUDE_ENABLED
 #define CRSF_TELEMETRY_ATTITUDE_ENABLED     1
+#endif
+
+#ifndef CRSF_TELEMETRY_BAROALTITUDE_ENABLED
 #define CRSF_TELEMETRY_BAROALTITUDE_ENABLED 1
+#endif
+
+#ifndef CRSF_TELEMETRY_BATTERY_ENABLED
 #define CRSF_TELEMETRY_BATTERY_ENABLED      1
+#endif
 
 #ifndef CRSF_TELEMETRY_FLIGHTMODE_ENABLED
 #define CRSF_TELEMETRY_FLIGHTMODE_ENABLED 0
 #endif
 
-#define CRSF_TELEMETRY_GPS_ENABLED 1
+#ifndef CRSF_TELEMETRY_FORCE_ENABLED
+#define CRSF_TELEMETRY_FORCE_ENABLED 0
+#endif
 
+#ifndef CRSF_TELEMETRY_GPS_ENABLED
+#define CRSF_TELEMETRY_GPS_ENABLED 1
+#endif
+
+#ifndef CRSF_LINK_STATISTICS_ENABLED
 #define CRSF_LINK_STATISTICS_ENABLED 1
+#endif
 
 /* Debug Options
 - DEBUG_ENABLED: Enables or disables debug output over the selected serial port.
@@ -143,7 +161,7 @@ and assign them to a switch on your controller. */
 
 /* Static assert if all telemetry options are disabled.
 Better to use CRSF_TELEMETRY_ENABLED instead. */
-#if CRSF_TELEMETRY_ATTITUDE_ENABLED == 0 && CRSF_TELEMETRY_BAROALTITUDE_ENABLED == 0 && CRSF_TELEMETRY_BATTERY_ENABLED == 0 && CRSF_TELEMETRY_FLIGHTMODE_ENABLED == 0 && CRSF_TELEMETRY_GPS_ENABLED == 0
+#if CRSF_TELEMETRY_ATTITUDE_ENABLED == 0 && CRSF_TELEMETRY_BAROALTITUDE_ENABLED == 0 && CRSF_TELEMETRY_BATTERY_ENABLED == 0 && CRSF_TELEMETRY_FLIGHTMODE_ENABLED == 0 && CRSF_TELEMETRY_FORCE_ENABLED == 0 && CRSF_TELEMETRY_GPS_ENABLED == 0
     static_assert(false, "All telemetry options are disabled. Set CRSF_TELEMETRY_ENABLED to 0 to disable telemetry instead.");
 #endif
 
